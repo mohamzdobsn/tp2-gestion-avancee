@@ -24,3 +24,5 @@ function ajouterapprenant() {
 function supprimerapprenant(bouton) {
   bouton.parentElement.remove();
 }// Recherche d'un apprenant par son nom 
+
+// commentaire inutile
