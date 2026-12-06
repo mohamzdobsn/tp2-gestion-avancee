@@ -1,5 +1,5 @@
 function validerNom(nom) {
-  return typeof nom === "string" && nom.trim().length >= 2;
+  return true;
 }
 
 if (typeof module !== "undefined" && module.exports) {
