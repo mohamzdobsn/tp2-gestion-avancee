@@ -1,11 +1,28 @@
-function supprimerapprenant(bouton) {
-bouton.parentElement.remove();
+function ajouterapprenant() {
+  const champ = document.getElementById("nom");
+  const nom = champ.value.trim();
+
+  if (nom === "") {
+    alert("Veuillez saisir un nom.");
+    return;
+  }
+
+  const element = document.createElement("li");
+  element.textContent = nom + " ";
+
+  const bouton = document.createElement("button");
+  bouton.textContent = "Supprimer";
+  bouton.onclick = function () {
+    supprimerapprenant(bouton);
+  };
+  element.appendChild(bouton);
+
+  document.getElementById("liste").appendChild(element);
+  champ.value = "";
 }
-Modifier également la fonction ajouterapprenant() en ajoutant, juste après
-element.textContent = nom; :
-const bouton = document.createElement("button");
-bouton.textContent = "Supprimer";
-bouton.onclick = function () {
-supprimerapprenant(bouton);
-};
-element.appendChild(bouton);
+
+function supprimerapprenant(bouton) {
+  bouton.parentElement.remove();
+}// Recherche d'un apprenant par son nom 
+
+// test reset
