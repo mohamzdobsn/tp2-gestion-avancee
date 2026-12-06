@@ -2,27 +2,21 @@ function ajouterapprenant() {
   const champ = document.getElementById("nom");
   const nom = champ.value.trim();
 
-  if (nom === "") {
-    alert("Veuillez saisir un nom.");
+  if (!validerNom(nom)) {
+    alert("Le nom doit contenir au moins deux caractères.");
     return;
   }
 
   const element = document.createElement("li");
-  element.textContent = nom + " ";
+  element.appendChild(document.createTextNode(nom + " "));
 
   const bouton = document.createElement("button");
   bouton.textContent = "Supprimer";
   bouton.onclick = function () {
-    supprimerapprenant(bouton);
+    element.remove();
   };
-  element.appendChild(bouton);
 
+  element.appendChild(bouton);
   document.getElementById("liste").appendChild(element);
   champ.value = "";
 }
-
-function supprimerapprenant(bouton) {
-  bouton.parentElement.remove();
-}// Recherche d'un apprenant par son nom 
-
-// test reset
