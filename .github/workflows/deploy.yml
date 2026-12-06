@@ -3,9 +3,12 @@ name: CD - Déploiement GitHub Pages
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 concurrency:
   group: pages
@@ -32,7 +35,7 @@ jobs:
 
       - name: Préparer les fichiers du site
         run: |
-          mkdir public
+          mkdir -p public
           cp index.html app.js validation.js public/
           if [ -f style.css ]; then cp style.css public/; fi
 
@@ -45,9 +48,6 @@ jobs:
     name: Publier le site
     needs: build
     runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
